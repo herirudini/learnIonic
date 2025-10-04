@@ -58,21 +58,25 @@
       <ion-input formControlName="coverImage"></ion-input>
     </ion-item>
 
-    <ion-list>
+    <ion-list formArrayName="checklist">
       <ion-list-header>
         <ion-label>Checklist</ion-label>
         <ion-button size="small" (click)="addChecklistItem()">Add</ion-button>
       </ion-list-header>
-      <ion-item *ngFor="let sub of checklist">
-        <ion-checkbox slot="start" [(ngModel)]="sub.done" (ionChange)="toggleChecklist(sub)"></ion-checkbox>
-        <ion-input [(ngModel)]="sub.title"></ion-input>
-        <ion-button fill="clear" color="danger" (click)="deleteChecklist(sub)">
+      @for (sub of checklist.controls; track $index; let i = $index) {
+      <ion-item [formGroupName]="i">
+        <ion-checkbox slot="start" formControlName="done" (ionChange)="toggleChecklist(i)"></ion-checkbox>
+        <ion-input formControlName="title"></ion-input>
+        <ion-button fill="clear" color="danger" (click)="deleteChecklist(i)">
           <ion-icon name="trash"></ion-icon>
         </ion-button>
       </ion-item>
+      }
     </ion-list>
 
     <ion-button expand="block" color="primary" (click)="save()">Save</ion-button>
-    <ion-button expand="block" color="danger" *ngIf="task" (click)="delete()">Delete</ion-button>
+    @if (task) {
+    <ion-button expand="block" color="danger" (click)="delete()">Delete</ion-button>
+    }
   </form>
 </ion-content>
