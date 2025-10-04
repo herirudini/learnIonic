@@ -9,6 +9,7 @@ import { BoardPageRoutingModule } from './board-routing.module';
 import { BoardPage } from './board.page';
 import { CdkDropList } from '@angular/cdk/drag-drop';
 import { TaskModalModule } from 'src/app/components/task-modal/task-modal-module';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TaskCardModule } from 'src/app/components/task-card/task-card-module';
 
 @NgModule({
@@ -19,8 +20,9 @@ import { TaskCardModule } from 'src/app/components/task-card/task-card-module';
     BoardPageRoutingModule,
     CdkDropList,
     TaskModalModule,
-    TaskCardModule
+    TaskCardModule,
+    DragDropModule
   ],
   declarations: [BoardPage]
 })
-export class BoardPageModule {}
+export class BoardPageModule { }

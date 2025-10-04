@@ -28,7 +28,6 @@ export class TaskCardComponent {
         break;
       default: color = 'secondary';
     }
-    console.log({color})
     return color;
   }
 }

@@ -50,6 +50,12 @@ export class TaskService {
     }
   }
 
+  addColumn(column: Column[]) {
+    const current = this.columns$.value;
+    const update = [...current, ...column];
+    this.columns$.next(update);
+  }
+
   private async save() {
     if (!this._storageReady || !this.storageInstance) return;
     await this.storageInstance.set(STORAGE_KEY, this.columns$.value);
@@ -107,36 +113,6 @@ export class TaskService {
         break;
       }
     }
-    this.columns$.next([...columns]);
-    await this.save();
-  }
-
-  async moveTask(taskId: string, toColumnId: string, toIndex = 0) {
-    const columns = this.getColumnsSnapshot();
-    let task: Task | undefined;
-    for (const c of columns) {
-      const idx = c.tasks.findIndex(t => t.id === taskId);
-      if (idx >= 0) {
-        task = c.tasks.splice(idx, 1)[0];
-        break;
-      }
-    }
-    if (!task) return;
-    task.columnId = toColumnId;
-    const target = columns.find(c => c.id === toColumnId);
-    if (!target) throw new Error('target column not found');
-    target.tasks.splice(toIndex, 0, task);
-    this.columns$.next([...columns]);
-    await this.save();
-  }
-
-  // simple helper for reordering within same list
-  async reorderWithinColumn(columnId: string, previousIndex: number, currentIndex: number) {
-    const columns = this.getColumnsSnapshot();
-    const col = columns.find(c => c.id === columnId);
-    if (!col) return;
-    const [moved] = col.tasks.splice(previousIndex, 1);
-    col.tasks.splice(currentIndex, 0, moved);
     this.columns$.next([...columns]);
     await this.save();
   }

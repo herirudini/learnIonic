@@ -53,9 +53,7 @@ export class TaskModalComponent implements OnInit, OnChanges {
       this.task.checklist.map(subTask => {
         this.checklist.push(this.generateSubTask(subTask))
       })
-      console.log('ada')
     }
-    console.log('ngOnInit', { val: this.form.value, task: this.task })
   }
 
   get checklist(): FormArray<FormGroup> {
@@ -85,9 +83,7 @@ export class TaskModalComponent implements OnInit, OnChanges {
 
   toggleChecklist(index: number) {
     const done = this.checklist.at(index).controls['done'].value;
-    console.log('done', JSON.stringify(done), done);
     this.checklist.at(index).controls['done'].patchValue(done?true:false);
-    console.log('val', this.checklist.at(index).controls)
   }
 
   deleteChecklist(index: number) {
@@ -96,7 +92,6 @@ export class TaskModalComponent implements OnInit, OnChanges {
 
   async save() {
     const val = this.form.value;
-    console.log('save', { task: this.task, val })
     if (this.task) {
       const updated: Task = {
         ...this.task,
@@ -104,7 +99,6 @@ export class TaskModalComponent implements OnInit, OnChanges {
         assignee: val.assigneeName ? { id: this.task.assignee?.id || uuidv4(), name: val.assigneeName } : null,
         attachments: val.attachments ? val.attachments.split(',').map((x: string) => x.trim()) : [],
       };
-      console.log({updated})
       await this.ts.updateTask(updated);
     } else {
       await this.ts.addTask(this.columnId, {

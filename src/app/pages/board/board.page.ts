@@ -14,7 +14,7 @@ import { Task } from 'src/app/models/task.model';
 })
 export class BoardPage implements OnInit {
   columns: Column[] = [];
-  columnIds() {return this.columns.map(c => c.id)}
+  columnIds() { return this.columns.map(c => c.id) }
   search = '';
   filterLabel: string | null = null;
   filterAssigneeId: string | null = null;
@@ -77,8 +77,7 @@ export class BoardPage implements OnInit {
   async drop(event: CdkDragDrop<Task[]>, column: Column) {
     if (event.previousContainer === event.container) {
       // reorder within same column
-      moveItemInArray(column.tasks, event.previousIndex, event.currentIndex);
-      await this.ts.reorderWithinColumn(column.id, event.previousIndex, event.currentIndex);
+      moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
     } else {
       // move across columns
       transferArrayItem(
@@ -87,9 +86,6 @@ export class BoardPage implements OnInit {
         event.previousIndex,
         event.currentIndex
       );
-      // update service: get moved task id and update columnId
-      const moved: Task = event.container.data[event.currentIndex];
-      await this.ts.moveTask(moved.id, column.id, event.currentIndex);
     }
   }
 }

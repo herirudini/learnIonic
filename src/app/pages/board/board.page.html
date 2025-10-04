@@ -9,7 +9,8 @@
   <ion-grid>
     <ion-row>
       @for (col of columns; track $index) {
-      <ion-col size="12" sizeMd="6" sizeLg="2">
+      <ion-col size="12" sizeMd="6" sizeLg="2" cdkDropList #taskList="cdkDropList" [cdkDropListData]="col.tasks"
+        [cdkDropListConnectedTo]="columnIds()" id="{{col.id}}" (cdkDropListDropped)="drop($event, col)">
         <div class="column">
           <div class="column-header">
             <h3>{{ col.title }}</h3>
@@ -18,8 +19,7 @@
             </ion-button>
           </div>
 
-          <div cdkDropList [cdkDropListData]="col.tasks" [cdkDropListConnectedTo]="columnIds()"
-            id="{{col.id}}" (cdkDropListDropped)="drop($event, col)" class="task-list">
+          <div class="task-list">
             @for (task of col.tasks; let i = $index; track $index) {
             <div cdkDrag>
               <app-task-card [task]="task" (open)="openTaskModal(task, col.id)"></app-task-card>
