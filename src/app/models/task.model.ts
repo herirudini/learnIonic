@@ -1,0 +1,33 @@
+export type Label = 'Feature' | 'Bug' | 'Issue' | 'Undefined';
+export type TPriority = 'Low'|'Medium'|'High';
+
+export interface Subtask {
+  id: string;
+  title: string;
+  done: boolean;
+}
+
+export interface Assignee {
+  id: string;
+  name: string;
+  avatar?: string; // url or base64 (dummy allowed)
+}
+
+export interface Task {
+  id: string;
+  title: string;
+  description: string;
+  assignee: Assignee | null;
+  dueDate: string; // ISO date string
+  label: Label;
+  priority: TPriority;
+  checklist: Subtask[];
+  attachments: string[]; // dummy file names
+  coverImage: string; // optional cover image (bonus)
+  columnId: string; // e.g. 'todo' | 'doing' | 'review' | ...
+}
+export interface Column {
+  id: string;
+  title: string;
+  tasks: Task[];
+}

@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Task Board</ion-title>
+    <ion-searchbar slot="end" [(ngModel)]="search" (ionInput)="applyFilters(ts.getColumnsSnapshot())"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row>
+      @for (col of columns; track $index) {
+      <ion-col size="12" sizeMd="6" sizeLg="2">
+        <div class="column">
+          <div class="column-header">
+            <h3>{{ col.title }}</h3>
+            <ion-button size="small" fill="clear" (click)="openTaskModal(undefined, col.id)">
+              <ion-icon name="add-circle-outline"></ion-icon>
+            </ion-button>
+          </div>
+
+          <div cdkDropList [cdkDropListData]="col.tasks" [cdkDropListConnectedTo]="columnIds()"
+            id="{{col.id}}" (cdkDropListDropped)="drop($event, col)" class="task-list">
+            @for (task of col.tasks; let i = $index; track $index) {
+            <div cdkDrag>
+              <app-task-card [task]="task" (open)="openTaskModal(task, col.id)"></app-task-card>
+            </div>
+            }
+          </div>
+        </div>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,32 @@
+<ion-card (click)="open.emit(task)" class="task-card">
+  <ion-card-header>
+    <ion-card-title>{{ task.title }}</ion-card-title>
+    <ion-row class="meta-row">
+      <ion-col size="auto">
+        @if (task.label) {
+        <ion-badge>{{ task.label }}</ion-badge>
+        }
+      </ion-col>
+      <ion-col class="ion-text-end" size="auto">
+        <small>{{ task.dueDate | date:'shortDate' }}</small>
+      </ion-col>
+    </ion-row>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>{{ task.description }}</p>
+
+    <ion-item lines="none">
+      @if (task.assignee?.avatar) {
+      <ion-avatar slot="start">
+        <img [src]="task.assignee?.avatar" />
+      </ion-avatar>
+      }
+      <ion-label>
+        <h3>{{ task.assignee?.name }}</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-progress-bar [value]="checklistProgress"></ion-progress-bar>
+  </ion-card-content>
+</ion-card>

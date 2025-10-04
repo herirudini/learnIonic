@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ task ? 'Edit Task' : 'New Task' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form">
+    <ion-item>
+      <ion-label position="stacked">Title</ion-label>
+      <ion-input formControlName="title"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Description</ion-label>
+      <ion-textarea formControlName="description"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Assignee</ion-label>
+      <ion-input formControlName="assigneeName"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Due Date</ion-label>
+      <ion-datetime formControlName="dueDate" presentation="date"></ion-datetime>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Label</ion-label>
+      <ion-select formControlName="label">
+        <ion-select-option value="Feature">Feature</ion-select-option>
+        <ion-select-option value="Bug">Bug</ion-select-option>
+        <ion-select-option value="Issue">Issue</ion-select-option>
+        <ion-select-option value="Undefined">Undefined</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Priority</ion-label>
+      <ion-select formControlName="priority">
+        <ion-select-option value="Low">Low</ion-select-option>
+        <ion-select-option value="Medium">Medium</ion-select-option>
+        <ion-select-option value="High">High</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Attachments (comma separated)</ion-label>
+      <ion-input formControlName="attachments"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Cover Image URL</ion-label>
+      <ion-input formControlName="coverImage"></ion-input>
+    </ion-item>
+
+    <ion-list>
+      <ion-list-header>
+        <ion-label>Checklist</ion-label>
+        <ion-button size="small" (click)="addChecklistItem()">Add</ion-button>
+      </ion-list-header>
+      <ion-item *ngFor="let sub of checklist">
+        <ion-checkbox slot="start" [(ngModel)]="sub.done" (ionChange)="toggleChecklist(sub)"></ion-checkbox>
+        <ion-input [(ngModel)]="sub.title"></ion-input>
+        <ion-button fill="clear" color="danger" (click)="deleteChecklist(sub)">
+          <ion-icon name="trash"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" color="primary" (click)="save()">Save</ion-button>
+    <ion-button expand="block" color="danger" *ngIf="task" (click)="delete()">Delete</ion-button>
+  </form>
+</ion-content>
