@@ -1,6 +1,13 @@
 export type Label = 'Feature' | 'Bug' | 'Issue' | 'Undefined';
 export type TPriority = 'Low'|'Medium'|'High';
 
+export enum ELabel {
+ FEATURE='Feature',
+ BUG='Bug',
+ ISSUE='Issue',
+ UNDEFINED='Undefined'
+}
+
 export interface Subtask {
   id: string;
   title: string;

@@ -8,8 +8,8 @@ import { BoardPageRoutingModule } from './board-routing.module';
 
 import { BoardPage } from './board.page';
 import { CdkDropList } from '@angular/cdk/drag-drop';
-import { TaskCardComponent } from 'src/app/components/task-card/task-card.component';
 import { TaskModalModule } from 'src/app/components/task-modal/task-modal-module';
+import { TaskCardModule } from 'src/app/components/task-card/task-card-module';
 
 @NgModule({
   imports: [
@@ -18,8 +18,8 @@ import { TaskModalModule } from 'src/app/components/task-modal/task-modal-module
     IonicModule,
     BoardPageRoutingModule,
     CdkDropList,
-    TaskCardComponent,
-    TaskModalModule
+    TaskModalModule,
+    TaskCardModule
   ],
   declarations: [BoardPage]
 })
