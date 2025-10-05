@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ column ? 'Edit Column' : 'New Column' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form>
+    <ion-item>
+      <ion-label position="stacked">Title</ion-label>
+      <ion-input formControlName="title"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" color="primary" (click)="save()">Save</ion-button>
+    @if (column) {
+    <ion-button expand="block" color="danger" (click)="delete()">Delete</ion-button>
+    }
+  </form>
+</ion-content>
