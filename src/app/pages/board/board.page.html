@@ -13,12 +13,17 @@
         [cdkDropListConnectedTo]="columnIds()" id="{{col.id}}" (cdkDropListDropped)="drop($event, col)">
         <div class="column">
           <div class="column-header">
-            <h3>{{ col.title }}</h3>
-            <ion-button size="small" fill="clear" (click)="openTaskModal(undefined, col.id)">
-              <ion-icon name="add-circle-outline"></ion-icon>
+            <ion-input [(ngModel)]="col.title" (ngModelChange)="titleChange(col)"></ion-input>
+            <ion-button size="small" fill="clear" color="danger" (click)="deleteColumn(col.id)">
+              <ion-icon name="trash"></ion-icon>
             </ion-button>
           </div>
-
+          <div class="column-header border-0">
+            <ion-button expand="block" color="primary" fill="outline" class="w-100"
+              (click)="openTaskModal(undefined, col.id)">
+              <ion-icon name="add-circle-outline"></ion-icon> Add Task
+            </ion-button>
+          </div>
           <div class="task-list">
             @for (task of col.tasks; let i = $index; track $index) {
             <div cdkDrag>
@@ -29,6 +34,11 @@
         </div>
       </ion-col>
       }
+      <ion-col size="12" sizeMd="6" sizeLg="2">
+        <ion-button expand="block" color="primary" fill="outline" class="w-100" (click)="newColumn()">
+          <ion-icon name="add-circle-outline"></ion-icon> New List
+        </ion-button>
+      </ion-col>
     </ion-row>
   </ion-grid>
 </ion-content>

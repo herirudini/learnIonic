@@ -60,7 +60,6 @@ export class BoardPage implements OnInit {
     }));
   }
 
-
   async openTaskModal(task?: Task, columnId?: string) {
     const modal = await this.modalCtrl.create({
       component: TaskModalComponent,
@@ -94,5 +93,18 @@ export class BoardPage implements OnInit {
         event.currentIndex
       );
     }
+  }
+
+  titleChange(col: Column) {
+    console.log('title', col)
+    this.ts.editColumn(col)
+  }
+
+  deleteColumn(id: string) {
+    this.ts.deleteColumn(id)
+  }
+
+  newColumn() {
+    this.ts.addColumn()
   }
 }

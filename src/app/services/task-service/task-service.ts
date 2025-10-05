@@ -25,32 +25,32 @@ export class TaskService {
     const saved = await this.storageInstance.get(STORAGE_KEY);
     if (saved) {
       this.columns$.next(saved);
-    } else {
-      const defaultColumns: Column[] = [
-        {
-          id: 'todo', title: 'To Do', tasks: [
-            {
-              id: uuidv4(), title: 'Setup Ionic project', description: 'Initialize new Ionic Angular app', label: 'Feature', columnId: 'todo', checklist: [],
-              assignees: [],
-              dueDate: '',
-              priority: 'Low',
-              attachments: [],
-              coverImage: ''
-            },
-          ]
-        },
-        { id: 'done', title: 'Done', tasks: [] },
-      ];
-
-      this.columns$.next(defaultColumns);
-      await this.save();
     }
   }
 
-  addColumn(column: Column[]) {
+  async addColumn() {
+    const column = { id: uuidv4(), title: 'New Column', tasks: [] };
     const current = this.columns$.value;
-    const update = [...current, ...column];
+    const update = [...current, column];
     this.columns$.next(update);
+    await this.save();
+  }
+
+  async editColumn(column: Column) {
+    const current = this.columns$.value.map(item => {
+      if (item.id === column.id) {
+        item = column
+      }
+      return item
+    });
+    this.columns$.next(current);
+    await this.save();
+  }
+
+  async deleteColumn(id: string) {
+    const update = this.columns$.value.filter(item => item.id !== id);
+    this.columns$.next(update);
+    await this.save()
   }
 
   private async save() {

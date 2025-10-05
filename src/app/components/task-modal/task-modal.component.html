@@ -75,7 +75,7 @@
       <ion-label position="stacked">Attachments</ion-label>
       <ion-list formArrayName="attachments" class="w-100">
         <ion-item lines="none" class="ion-no-padding">
-          <input type="file" (change)="onFileChange($event)" multiple />
+          <ion-input type="file" (change)="onFileChange($event)" multiple />
         </ion-item>
         @for (att of attachments.controls; let i=$index; track $index) {
         <ion-item lines="none" class="ion-no-padding" [formGroupName]="i">
