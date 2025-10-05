@@ -32,27 +32,34 @@ export class BoardPage implements OnInit {
   }
 
   applyFilters(cols: Column[]) {
+    // if no filters at all, show everything
     if (!this.search && !this.filterLabel && !this.filterAssigneeId) {
       this.columns = cols;
       return;
     }
-    // produce filtered columns: keep column but filter tasks inside
+
     this.columns = cols.map(c => ({
       ...c,
       tasks: c.tasks.filter(t => {
+        // Search by title or description
         if (this.search) {
           const s = this.search.toLowerCase();
-          if (!(
-            (t.title || '').toLowerCase().includes(s) ||
-            (t.description || '').toLowerCase().includes(s)
-          )) return false;
+          const inTitle = (t.title || '').toLowerCase().includes(s);
+          const inDesc = (t.description || '').toLowerCase().includes(s);
+          if (!inTitle && !inDesc) return false;
         }
+        // Filter by label
         if (this.filterLabel && t.label !== this.filterLabel) return false;
-        if (this.filterAssigneeId && (!t.assignee || t.assignee.id !== this.filterAssigneeId)) return false;
+        // Filter by assignee ID (supports multiple)
+        if (this.filterAssigneeId) {
+          const hasAssignee = t.assignees?.some(a => a.id === this.filterAssigneeId);
+          if (!hasAssignee) return false;
+        }
         return true;
       })
     }));
   }
+
 
   async openTaskModal(task?: Task, columnId?: string) {
     const modal = await this.modalCtrl.create({

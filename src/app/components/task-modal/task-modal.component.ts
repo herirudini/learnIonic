@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { Task, Subtask } from '../../models/task.model';
+import { Task, Subtask, Assignee } from '../../models/task.model';
 import { v4 as uuidv4 } from 'uuid';
 import { TaskService } from 'src/app/services/task-service/task-service';
 import { User } from 'src/app/models/user.model';
@@ -13,7 +13,7 @@ import { UserService } from 'src/app/services/user-service/user-service';
   styleUrls: ['./task-modal.component.scss'],
   standalone: false
 })
-export class TaskModalComponent implements OnInit, OnChanges {
+export class TaskModalComponent implements OnInit {
   @Input() task: Task | null = null;
   @Input() columnId!: string;
   form!: FormGroup;
@@ -32,20 +32,20 @@ export class TaskModalComponent implements OnInit, OnChanges {
       id: new FormControl(undefined),
       title: new FormControl(''),
       description: new FormControl(''),
-      assignee: new FormControl(''),
       dueDate: new FormControl(''),
       label: new FormControl(''),
       priority: new FormControl(''),
       attachments: new FormControl(''),
       coverImage: new FormControl(''),
-      checklist: new FormArray<FormGroup>([])
+      checklist: new FormArray<FormGroup>([]),
+      assignees: new FormArray<FormGroup>([])
     });
 
     const values = {
       id: this.task?.id || undefined,
       title: this.task?.title || '',
       description: this.task?.description || '',
-      assignee: this.task?.assignee?.id || '',
+      // assignees: this.task?.assignees?.id || '',
       dueDate: this.task?.dueDate || '',
       label: this.task?.label || 'Undefined',
       priority: this.task?.priority || 'Low',
@@ -59,11 +59,23 @@ export class TaskModalComponent implements OnInit, OnChanges {
         this.checklist.push(this.generateSubTask(subTask))
       })
     }
+    if (this.task?.assignees) {
+      this.task.assignees.map(assignee => {
+        this.assignees.push(this.generateAssignee(assignee))
+      })
+    }
+
+    console.log({ value: this.form.value, task: this.task })
   }
 
   get checklist(): FormArray<FormGroup> {
     return this.form.get('checklist') as FormArray<FormGroup>;
   }
+
+  get assignees() {
+    return this.form.get('assignees') as FormArray<FormGroup>;
+  }
+
 
   generateSubTask(subTask: Subtask) {
     return new FormGroup({
@@ -73,10 +85,24 @@ export class TaskModalComponent implements OnInit, OnChanges {
     })
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['task']) {
+  generateAssignee(assignee: Assignee) {
+    return new FormGroup({
+      id: new FormControl(assignee.id),
+      name: new FormControl(assignee.name),
+      avatar: new FormControl(assignee.avatar)
+    })
+  }
 
+  addAssignee(userId: string) {
+    const user = this.userService.getUser(userId);
+    if (user && !this.assignees.value.find(a => a.id === user.id)) {
+      const newItem = this.generateAssignee(user);
+      this.assignees.push(newItem);
     }
+  }
+
+  removeAssignee(index: number) {
+    this.assignees.removeAt(index);
   }
 
   addChecklistItem() {
@@ -101,14 +127,14 @@ export class TaskModalComponent implements OnInit, OnChanges {
       const updated: Task = {
         ...this.task,
         ...val,
-        // assignee: val.assigneeName ? { id: this.task.assignee?.id || uuidv4(), name: val.assigneeName } : null,
+        // assignees: val.assigneeName ? { id: this.task.assignees?.id || uuidv4(), name: val.assigneeName } : null,
         attachments: val.attachments ? val.attachments.split(',').map((x: string) => x.trim()) : [],
       };
       await this.ts.updateTask(updated);
     } else {
       await this.ts.addTask(this.columnId, {
         ...val,
-        // assignee: val.assigneeName ? { id: uuidv4(), name: val.assigneeName } : null,
+        // assignees: val.assigneeName ? { id: uuidv4(), name: val.assigneeName } : null,
         attachments: val.attachments ? val.attachments.split(',').map((x: string) => x.trim()) : [],
       });
     }

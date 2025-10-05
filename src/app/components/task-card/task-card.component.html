@@ -17,16 +17,20 @@
   <ion-card-content>
     <p>{{ task.description }}</p>
 
-    <ion-item lines="none">
-      @if (task.assignee?.avatar) {
-      <ion-avatar slot="start">
-        <img [src]="task.assignee?.avatar" />
-      </ion-avatar>
+    <ion-row class="meta-row ion-justify-content-between ion-align-items-end">
+      <ion-row class="meta-row ion-justify-content-between gap-1 ion-align-items-center ion-no-padding">
+        <ion-icon name="time"></ion-icon>
+        <small>{{ task.dueDate | date:'dd MMM' }}</small>
+      </ion-row>
+      @if (task.assignees?.length) {
+      <ion-chip>
+        @for (a of task.assignees; track $index) {
+        <ion-avatar>
+          <img [src]="a.avatar || 'assets/image/placeholder-user.png'" />
+        </ion-avatar>
+        }
+      </ion-chip>
       }
-    </ion-item>
-    <ion-row class="meta-row ion-justify-content-between">
-      <small>{{ task.dueDate | date:'dd MMM' }}</small>
-      <small>{{ task.assignee?.name }}</small>
     </ion-row>
   </ion-card-content>
 </ion-card>

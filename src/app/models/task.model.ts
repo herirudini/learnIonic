@@ -1,11 +1,11 @@
 export type Label = 'Feature' | 'Bug' | 'Issue' | 'Undefined';
-export type TPriority = 'Low'|'Medium'|'High';
+export type TPriority = 'Low' | 'Medium' | 'High';
 
 export enum ELabel {
- FEATURE='Feature',
- BUG='Bug',
- ISSUE='Issue',
- UNDEFINED='Undefined'
+  FEATURE = 'Feature',
+  BUG = 'Bug',
+  ISSUE = 'Issue',
+  UNDEFINED = 'Undefined'
 }
 
 export interface Subtask {
@@ -24,7 +24,7 @@ export interface Task {
   id: string;
   title: string;
   description: string;
-  assignee: Assignee | null;
+  assignees?: Assignee[];
   dueDate: string; // ISO date string
   label: Label;
   priority: TPriority;

@@ -20,16 +20,32 @@
     </ion-item>
 
     <ion-item>
-      <ion-label position="stacked">Assignee</ion-label>
-      <ion-select formControlName="assignee">
-        @for (u of users; track $index) {
-        <ion-select-option [value]="u.id">
-          {{ u.name }}
-        </ion-select-option>
+      <ion-label position="stacked">Assignees</ion-label>
+      <ion-list formArrayName="assignees" class="w-100">
+        <ion-item class="ion-no-padding" lines="full">
+          <ion-select placeholder="Select user" (ionChange)="addAssignee($event.detail.value)">
+            @for (u of users; track $index) {
+            <ion-select-option [value]="u.id">{{ u.name }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        @for (a of assignees.controls; let i=$index; track $index) {
+        <ion-item class="ion-no-padding" [formGroupName]="i">
+          <ion-avatar slot="start">
+            @if (a.value.avatar) {
+            <img [src]="a.value.avatar" alt="User Avatar"/>
+            } @else {
+            <img src="assets/image/placeholder-user.png" alt="User Avatar">
+            }
+          </ion-avatar>
+          <ion-label>{{ a.value.name }}</ion-label>
+          <ion-button fill="clear" color="danger" (click)="removeAssignee(i)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
         }
-      </ion-select>
+      </ion-list>
     </ion-item>
-
 
     <ion-item>
       <ion-label position="stacked">Due Date</ion-label>
@@ -65,21 +81,21 @@
       <ion-input formControlName="coverImage"></ion-input>
     </ion-item>
 
-    <ion-list formArrayName="checklist">
-      <ion-list-header>
-        <ion-label>Checklist</ion-label>
-        <ion-button size="small" (click)="addChecklistItem()">Add</ion-button>
-      </ion-list-header>
-      @for (sub of checklist.controls; track $index; let i = $index) {
-      <ion-item [formGroupName]="i">
-        <ion-checkbox slot="start" formControlName="done" (ionChange)="toggleChecklist(i)"></ion-checkbox>
-        <ion-input formControlName="title"></ion-input>
-        <ion-button fill="clear" color="danger" (click)="deleteChecklist(i)">
-          <ion-icon name="trash"></ion-icon>
-        </ion-button>
-      </ion-item>
-      }
-    </ion-list>
+    <ion-item>
+      <ion-label position="stacked">Checklist</ion-label>
+      <ion-list formArrayName="checklist" class="w-100">
+        <ion-button size="small" (click)="addChecklistItem()">Add Task</ion-button>
+        @for (sub of checklist.controls; track $index; let i = $index) {
+        <ion-item [formGroupName]="i" class="ion-no-padding">
+          <ion-checkbox slot="start" formControlName="done" (ionChange)="toggleChecklist(i)"></ion-checkbox>
+          <ion-input formControlName="title"></ion-input>
+          <ion-button fill="clear" color="danger" (click)="deleteChecklist(i)">
+            <ion-icon name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+        }
+      </ion-list>
+    </ion-item>
 
     <ion-button expand="block" color="primary" (click)="save()">Save</ion-button>
     @if (task) {

@@ -31,7 +31,7 @@ export class TaskService {
           id: 'todo', title: 'To Do', tasks: [
             {
               id: uuidv4(), title: 'Setup Ionic project', description: 'Initialize new Ionic Angular app', label: 'Feature', columnId: 'todo', checklist: [],
-              assignee: null,
+              assignees: [],
               dueDate: '',
               priority: 'Low',
               attachments: [],
@@ -70,7 +70,7 @@ export class TaskService {
       id: uuidv4(),
       title: taskPartial.title || 'Untitled',
       description: taskPartial.description || '',
-      assignee: taskPartial.assignee || null,
+      assignees: taskPartial.assignees || [],
       dueDate: taskPartial.dueDate as string,
       label: (taskPartial.label as any) || 'Undefined',
       priority: taskPartial.priority as TPriority,
