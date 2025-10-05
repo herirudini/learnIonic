@@ -6,7 +6,7 @@ export interface Project {
   name: string
 }
 
-const STORAGE_KEY = 'adhiva_project_v1';
+const STORAGE_KEY = 'task_manager_project_v1';
 
 @Injectable({ providedIn: 'root' })
 

@@ -5,7 +5,7 @@ import { BehaviorSubject } from 'rxjs';
 import { Column, Task, TPriority } from 'src/app/models/task.model';
 import { v4 as uuidv4 } from 'uuid';
 
-const STORAGE_KEY = 'adhiva_columns_v1';
+const STORAGE_KEY = 'task_manager_columns_v1';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {

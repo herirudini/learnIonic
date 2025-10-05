@@ -4,7 +4,7 @@ import { BehaviorSubject } from 'rxjs';
 import { User } from 'src/app/models/user.model';
 import { v4 as uuidv4 } from 'uuid';
 
-const STORAGE_KEY = 'adhiva_users_v1';
+const STORAGE_KEY = 'task_manager_users_v1';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
