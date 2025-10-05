@@ -82,6 +82,10 @@ export class TaskModalComponent implements OnInit {
     return this.form.get('attachments') as FormArray<FormGroup>;
   }
 
+  get coverImage() {
+    return this.form.get('coverImage')?.value;
+  }
+
   generateSubTask(subTask: Subtask) {
     return new FormGroup({
       id: new FormControl(subTask.id),
@@ -124,6 +128,22 @@ export class TaskModalComponent implements OnInit {
     }
     // reset file input
     event.target.value = '';
+  }
+
+  async onImageChange(event: any) {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      this.form.controls['coverImage'].patchValue(e.target.result);
+    };
+    reader.readAsDataURL(file);
+
+    // reset file input
+    event.target.value = '';
+  }
+
+  removeImage() {
+    this.form.controls['coverImage'].reset();
   }
 
   removeAttachment(index: number) {

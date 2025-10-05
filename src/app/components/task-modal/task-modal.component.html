@@ -95,8 +95,18 @@
     </ion-item>
 
     <ion-item>
-      <ion-label position="stacked">Cover Image URL</ion-label>
-      <ion-input formControlName="coverImage"></ion-input>
+      <ion-label position="stacked">Cover Image</ion-label>
+      <ion-list class="w-100">
+        <ion-item lines="none" class="ion-no-padding">
+          <ion-input type="file" formControlName="coverImage" (change)="onImageChange($event)" />
+          <ion-button fill="clear" color="warning" (click)="removeImage()">
+            <ion-icon name="refresh"></ion-icon>
+          </ion-button>
+        </ion-item>
+        @if (coverImage) {
+        <img alt="Task cover image" [src]="coverImage" />
+        }
+      </ion-list>
     </ion-item>
 
     <ion-item>
