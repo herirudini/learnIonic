@@ -22,7 +22,7 @@
     <ion-item>
       <ion-label position="stacked">Assignees</ion-label>
       <ion-list formArrayName="assignees" class="w-100">
-        <ion-item class="ion-no-padding" lines="full">
+        <ion-item lines="none" class="ion-no-padding">
           <ion-select placeholder="Select user" (ionChange)="addAssignee($event.detail.value)">
             @for (u of users; track $index) {
             <ion-select-option [value]="u.id">{{ u.name }}</ion-select-option>
@@ -30,10 +30,10 @@
           </ion-select>
         </ion-item>
         @for (a of assignees.controls; let i=$index; track $index) {
-        <ion-item class="ion-no-padding" [formGroupName]="i">
+        <ion-item lines="none" class="ion-no-padding" [formGroupName]="i">
           <ion-avatar slot="start">
             @if (a.value.avatar) {
-            <img [src]="a.value.avatar" alt="User Avatar"/>
+            <img [src]="a.value.avatar" alt="User Avatar" />
             } @else {
             <img src="assets/image/placeholder-user.png" alt="User Avatar">
             }
@@ -72,8 +72,26 @@
     </ion-item>
 
     <ion-item>
-      <ion-label position="stacked">Attachments (comma separated)</ion-label>
-      <ion-input formControlName="attachments"></ion-input>
+      <ion-label position="stacked">Attachments</ion-label>
+      <ion-list formArrayName="attachments" class="w-100">
+        <ion-item lines="none" class="ion-no-padding">
+          <input type="file" (change)="onFileChange($event)" multiple />
+        </ion-item>
+        @for (att of attachments.controls; let i=$index; track $index) {
+        <ion-item lines="none" class="ion-no-padding" [formGroupName]="i">
+          <ion-icon name="document-outline" slot="start"></ion-icon>
+          <ion-label>{{ att.value.name }}</ion-label>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" (click)="downloadAttachment(att.value)">
+              <ion-icon name="download-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="danger" (click)="removeAttachment(i)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-item>
+        }
+      </ion-list>
     </ion-item>
 
     <ion-item>
@@ -86,7 +104,7 @@
       <ion-list formArrayName="checklist" class="w-100">
         <ion-button size="small" (click)="addChecklistItem()">Add Task</ion-button>
         @for (sub of checklist.controls; track $index; let i = $index) {
-        <ion-item [formGroupName]="i" class="ion-no-padding">
+        <ion-item lines="none" [formGroupName]="i" class="ion-no-padding">
           <ion-checkbox slot="start" formControlName="done" (ionChange)="toggleChecklist(i)"></ion-checkbox>
           <ion-input formControlName="title"></ion-input>
           <ion-button fill="clear" color="danger" (click)="deleteChecklist(i)">

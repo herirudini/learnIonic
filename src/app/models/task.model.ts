@@ -8,6 +8,12 @@ export enum ELabel {
   UNDEFINED = 'Undefined'
 }
 
+export interface Attachment {
+  id: string;
+  name: string;
+  dataUrl: string; // base64 for simplicity
+}
+
 export interface Subtask {
   id: string;
   title: string;
@@ -29,7 +35,7 @@ export interface Task {
   label: Label;
   priority: TPriority;
   checklist: Subtask[];
-  attachments: string[]; // dummy file names
+  attachments: Attachment[];
   coverImage: string; // optional cover image (bonus)
   columnId: string; // e.g. 'todo' | 'doing' | 'review' | ...
 }

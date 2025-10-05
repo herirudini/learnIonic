@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { Task, Subtask, Assignee } from '../../models/task.model';
+import { Task, Subtask, Assignee, Attachment } from '../../models/task.model';
 import { v4 as uuidv4 } from 'uuid';
 import { TaskService } from 'src/app/services/task-service/task-service';
 import { User } from 'src/app/models/user.model';
@@ -35,7 +35,7 @@ export class TaskModalComponent implements OnInit {
       dueDate: new FormControl(''),
       label: new FormControl(''),
       priority: new FormControl(''),
-      attachments: new FormControl(''),
+      attachments: new FormArray<FormGroup>([]),
       coverImage: new FormControl(''),
       checklist: new FormArray<FormGroup>([]),
       assignees: new FormArray<FormGroup>([])
@@ -45,13 +45,10 @@ export class TaskModalComponent implements OnInit {
       id: this.task?.id || undefined,
       title: this.task?.title || '',
       description: this.task?.description || '',
-      // assignees: this.task?.assignees?.id || '',
       dueDate: this.task?.dueDate || '',
       label: this.task?.label || 'Undefined',
       priority: this.task?.priority || 'Low',
-      attachments: this.task?.attachments?.join(', ') || '',
       coverImage: this.task?.coverImage || '',
-      // checklist: new FormArray<FormGroup>(valueChecklist || [])
     }
     this.form.patchValue(values);
     if (this.task?.checklist) {
@@ -62,6 +59,11 @@ export class TaskModalComponent implements OnInit {
     if (this.task?.assignees) {
       this.task.assignees.map(assignee => {
         this.assignees.push(this.generateAssignee(assignee))
+      })
+    }
+    if (this.task?.attachments) {
+      this.task.attachments.map(attachment => {
+        this.attachments.push(this.generateAttachments(attachment))
       })
     }
 
@@ -76,6 +78,9 @@ export class TaskModalComponent implements OnInit {
     return this.form.get('assignees') as FormArray<FormGroup>;
   }
 
+  get attachments() {
+    return this.form.get('attachments') as FormArray<FormGroup>;
+  }
 
   generateSubTask(subTask: Subtask) {
     return new FormGroup({
@@ -91,6 +96,45 @@ export class TaskModalComponent implements OnInit {
       name: new FormControl(assignee.name),
       avatar: new FormControl(assignee.avatar)
     })
+  }
+
+  generateAttachments(assignee: Attachment) {
+    return new FormGroup({
+      id: new FormControl(assignee.id),
+      name: new FormControl(assignee.name),
+      dataUrl: new FormControl(assignee.dataUrl)
+    })
+  }
+
+  async onFileChange(event: any) {
+    const files: FileList = event.target.files;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        const att: Attachment = {
+          id: uuidv4(),
+          name: file.name,
+          dataUrl: e.target.result,
+        };
+        const attachment = this.generateAttachments(att);
+        this.attachments!.push(attachment);
+      };
+      reader.readAsDataURL(file);
+    }
+    // reset file input
+    event.target.value = '';
+  }
+
+  removeAttachment(index: number) {
+    this.attachments.removeAt(index);
+  }
+
+  downloadAttachment(att: Attachment) {
+    const link = document.createElement('a');
+    link.href = att.dataUrl;
+    link.download = att.name;
+    link.click();
   }
 
   addAssignee(userId: string) {
@@ -126,16 +170,12 @@ export class TaskModalComponent implements OnInit {
     if (this.task) {
       const updated: Task = {
         ...this.task,
-        ...val,
-        // assignees: val.assigneeName ? { id: this.task.assignees?.id || uuidv4(), name: val.assigneeName } : null,
-        attachments: val.attachments ? val.attachments.split(',').map((x: string) => x.trim()) : [],
+        ...val
       };
       await this.ts.updateTask(updated);
     } else {
       await this.ts.addTask(this.columnId, {
-        ...val,
-        // assignees: val.assigneeName ? { id: uuidv4(), name: val.assigneeName } : null,
-        attachments: val.attachments ? val.attachments.split(',').map((x: string) => x.trim()) : [],
+        ...val
       });
     }
     this.modalCtrl.dismiss({ action: 'saved' });
