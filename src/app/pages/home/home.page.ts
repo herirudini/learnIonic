@@ -3,6 +3,7 @@ import { ModalController, AlertController } from '@ionic/angular';
 import { User } from '../../models/user.model';
 import { UserModalComponent } from '../../components/user-modal/user-modal.component';
 import { UserService } from 'src/app/services/user-service/user-service';
+import { ProjectService } from 'src/app/services/project-service/project-service';
 
 @Component({
   selector: 'app-home',
@@ -16,12 +17,14 @@ export class HomePage implements OnInit {
 
   constructor(
     private us: UserService,
+    private ps: ProjectService,
     private modalCtrl: ModalController,
     private alertCtrl: AlertController
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.us.usersObs.subscribe(users => (this.users = users));
+    this.projectName = this.ps.getProjectName().name;
   }
 
   async openUserModal(user?: User) {
@@ -46,5 +49,9 @@ export class HomePage implements OnInit {
       ]
     });
     await alert.present();
+  }
+
+  nameChange() {
+    this.ps.updateProjectName({ name: this.projectName })
   }
 }

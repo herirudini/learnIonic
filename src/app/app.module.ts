@@ -7,6 +7,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { IonicStorageModule } from '@ionic/storage-angular';
+import { MainLayoutModule } from './layouts/main-layout/main-layout-module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -17,7 +18,8 @@ import { IonicStorageModule } from '@ionic/storage-angular';
     IonicStorageModule.forRoot(),
     DragDropModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    MainLayoutModule
   ],
   providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
   bootstrap: [AppComponent],
