@@ -39,10 +39,7 @@ export class TaskService {
             },
           ]
         },
-        { id: 'doing', title: 'Doing', tasks: [] },
-        { id: 'review', title: 'Review', tasks: [] },
         { id: 'done', title: 'Done', tasks: [] },
-        { id: 'rework', title: 'Rework', tasks: [] },
       ];
 
       this.columns$.next(defaultColumns);

@@ -4,6 +4,8 @@ import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Task, Subtask } from '../../models/task.model';
 import { v4 as uuidv4 } from 'uuid';
 import { TaskService } from 'src/app/services/task-service/task-service';
+import { User } from 'src/app/models/user.model';
+import { UserService } from 'src/app/services/user-service/user-service';
 
 @Component({
   selector: 'app-task-modal',
@@ -15,19 +17,22 @@ export class TaskModalComponent implements OnInit, OnChanges {
   @Input() task: Task | null = null;
   @Input() columnId!: string;
   form!: FormGroup;
+  users: User[] = [];
 
   constructor(
     private modalCtrl: ModalController,
     private fb: FormBuilder,
-    private ts: TaskService
+    private ts: TaskService,
+    private userService: UserService
   ) { }
 
   ngOnInit() {
+    this.userService.usersObs.subscribe(u => this.users = u);
     this.form = this.fb.group({
       id: new FormControl(undefined),
       title: new FormControl(''),
       description: new FormControl(''),
-      assigneeName: new FormControl(''),
+      assignee: new FormControl(''),
       dueDate: new FormControl(''),
       label: new FormControl(''),
       priority: new FormControl(''),
@@ -40,7 +45,7 @@ export class TaskModalComponent implements OnInit, OnChanges {
       id: this.task?.id || undefined,
       title: this.task?.title || '',
       description: this.task?.description || '',
-      assigneeName: this.task?.assignee?.name || '',
+      assignee: this.task?.assignee?.id || '',
       dueDate: this.task?.dueDate || '',
       label: this.task?.label || 'Undefined',
       priority: this.task?.priority || 'Low',
@@ -83,7 +88,7 @@ export class TaskModalComponent implements OnInit, OnChanges {
 
   toggleChecklist(index: number) {
     const done = this.checklist.at(index).controls['done'].value;
-    this.checklist.at(index).controls['done'].patchValue(done?true:false);
+    this.checklist.at(index).controls['done'].patchValue(done ? true : false);
   }
 
   deleteChecklist(index: number) {
@@ -96,14 +101,14 @@ export class TaskModalComponent implements OnInit, OnChanges {
       const updated: Task = {
         ...this.task,
         ...val,
-        assignee: val.assigneeName ? { id: this.task.assignee?.id || uuidv4(), name: val.assigneeName } : null,
+        // assignee: val.assigneeName ? { id: this.task.assignee?.id || uuidv4(), name: val.assigneeName } : null,
         attachments: val.attachments ? val.attachments.split(',').map((x: string) => x.trim()) : [],
       };
       await this.ts.updateTask(updated);
     } else {
       await this.ts.addTask(this.columnId, {
         ...val,
-        assignee: val.assigneeName ? { id: uuidv4(), name: val.assigneeName } : null,
+        // assignee: val.assigneeName ? { id: uuidv4(), name: val.assigneeName } : null,
         attachments: val.attachments ? val.attachments.split(',').map((x: string) => x.trim()) : [],
       });
     }

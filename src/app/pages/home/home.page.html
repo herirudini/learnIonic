@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Project Setup</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Project Name</ion-label>
+    <ion-input [(ngModel)]="projectName" placeholder="Enter project name"></ion-input>
+  </ion-item>
+
+  <ion-item lines="none" class="ion-margin-top">
+    <ion-label><strong>Team Members</strong></ion-label>
+    <ion-button size="small" (click)="openUserModal()">Add User</ion-button>
+  </ion-item>
+
+  <ion-grid>
+    <ion-row class="ion-text-bold">
+      <ion-col size="4">Name</ion-col>
+      <ion-col size="4">Email</ion-col>
+      <ion-col size="4" class="ion-text-right">Actions</ion-col>
+    </ion-row>
+
+    @for (u of users; track $index) {
+    <ion-row class="ion-align-items-center">
+      <ion-col size="4">{{ u.name }}</ion-col>
+      <ion-col size="4">{{ u.email }}</ion-col>
+      <ion-col size="4" class="ion-text-right">
+        <ion-button size="small" fill="clear" (click)="openUserModal(u)">
+          <ion-icon name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button size="small" fill="clear" color="danger" (click)="confirmDelete(u)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+    }
+  </ion-grid>
+</ion-content>

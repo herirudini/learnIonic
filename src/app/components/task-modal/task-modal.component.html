@@ -21,8 +21,15 @@
 
     <ion-item>
       <ion-label position="stacked">Assignee</ion-label>
-      <ion-input formControlName="assigneeName"></ion-input>
+      <ion-select formControlName="assignee">
+        @for (u of users; track $index) {
+        <ion-select-option [value]="u.id">
+          {{ u.name }}
+        </ion-select-option>
+        }
+      </ion-select>
     </ion-item>
+
 
     <ion-item>
       <ion-label position="stacked">Due Date</ion-label>
