@@ -20,8 +20,18 @@
     </ion-item>
 
     <ion-item>
-      <ion-label position="stacked">Avatar URL</ion-label>
-      <ion-input formControlName="avatar"></ion-input>
+      <ion-label position="stacked">Avatar</ion-label>
+      <ion-list class="w-100">
+        <ion-item lines="none" class="ion-no-padding">
+          <ion-input type="file" formControlName="avatar" (change)="onImageChange($event)" />
+          <ion-button fill="clear" color="warning" (click)="removeImage()">
+            <ion-icon name="refresh"></ion-icon>
+          </ion-button>
+        </ion-item>
+        @if (avatar) {
+        <img alt="Task cover image" [src]="avatar" />
+        }
+      </ion-list>
     </ion-item>
 
     <ion-button expand="block" color="primary" (click)="save()">Save</ion-button>

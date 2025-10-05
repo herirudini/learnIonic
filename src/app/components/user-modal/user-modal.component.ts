@@ -40,4 +40,25 @@ export class UserModalComponent implements OnInit {
   cancel() {
     this.modalCtrl.dismiss();
   }
+
+  get avatar() {
+    return this.form.get('avatar')?.value;
+  }
+
+  async onImageChange(event: any) {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      this.form.controls['avatar'].patchValue(e.target.result);
+    };
+    reader.readAsDataURL(file);
+
+    // reset file input
+    event.target.value = '';
+  }
+
+  removeImage() {
+    this.form.controls['avatar'].reset();
+  }
+
 }
