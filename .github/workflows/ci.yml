@@ -18,6 +18,11 @@ jobs:
         with:
           clean: true
 
+      - name: Set lowercase repository name
+        id: repo_meta
+        run: |
+          echo "repo_lowercase=$(echo '${{ github.event.repository.name }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
 
@@ -36,8 +41,8 @@ jobs:
       - name: Build and run container
         run: |
           set -euo pipefail
-          docker compose -p kanban -f docker-compose.yml up -d --build
-          docker compose -p kanban -f docker-compose.yml ps
+          docker compose -p "${{ steps.repo_meta.outputs.repo_lowercase }}" -f docker-compose.yml up -d --build
+          docker compose -p "${{ steps.repo_meta.outputs.repo_lowercase }}" -f docker-compose.yml ps
 
       - name: Wait for healthcheck
         run: |
@@ -69,4 +74,4 @@ jobs:
         run: |
           set -euo pipefail
           docker ps --filter "name=kanban" --format "table {{.Names}}\t{{.Status}}\t{{.Image}}"
-          docker compose -p kanban -f docker-compose.yml ps
+          docker compose -p "${{ steps.repo_meta.outputs.repo_lowercase }}" -f docker-compose.yml ps
