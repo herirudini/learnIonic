@@ -10,7 +10,7 @@ on:
 jobs:
   build-and-run:
     name: Build and run
-    runs-on: [self-hosted, x200-ghaction]
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
